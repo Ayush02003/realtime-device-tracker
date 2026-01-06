@@ -9,7 +9,7 @@ if (navigator.geolocation) {
     (error) => console.log(error),
     {
       enableHighAccuracy: true,
-      timeout: 5000,
+      timeout: 25000,
       maximumAge: 0,
     }
   );
@@ -33,10 +33,15 @@ socket.on("receive-location", (data) => {
     map.panTo([latitude, longitude]);
   }
 
+  const offset = (Math.random() - 0.5) * 0.0002;
+
+  const lat = latitude + offset;
+  const lng = longitude + offset;
+
   if (markers[id]) {
-    markers[id].setLatLng([latitude, longitude]);
+    markers[id].setLatLng([lat, lng]);
   } else {
-    markers[id] = L.marker([latitude, longitude]).addTo(map);
+    markers[id] = L.marker([lat, lng]).addTo(map);
   }
 });
 
