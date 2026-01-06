@@ -33,7 +33,7 @@ socket.on("receive-location", (data) => {
     map.panTo([latitude, longitude]);
   }
 
-  const offset = (Math.random() - 0.5) * 0.0002;
+  const offset = (Math.random() - 0.5) * 0.0005;
 
   const lat = latitude + offset;
   const lng = longitude + offset;
